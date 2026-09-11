@@ -1,0 +1,54 @@
+# krecon — configuration
+# Change these to match your setup and preferences.
+
+# Researcher identity (appears in User-Agent + X-Bug-Bounty header)
+handle: "kadi"
+
+# Rate limiting (stealth mode by default)
+rate_limit: 5          # requests/sec for active tools
+concurrency: 3         # parallel threads
+delay_ms: 300          # delay between requests (ms)
+timeout: 15            # request timeout (sec)
+
+# Proxy — choose one:
+# proxy: "http://127.0.0.1:8080"          # Burp Suite
+# proxy: "socks5://127.0.0.1:9050"        # Tor (free, auto-rotating IP)
+# proxy: "http://user:pass@proxy:8080"    # Paid rotating proxy
+
+# Tor settings (auto-rotate IP every N requests)
+tor:
+  enabled: false              # true = route active tools through Tor
+  socks: "socks5://127.0.0.1:9050"
+  rotate_every: 20            # new circuit (= new IP) every N requests
+  control_port: 9051          # for sending NEWNYM signal
+
+# Output
+output_dir: "recon"
+report_format: "html"  # html or json
+
+# Modules to run (comment out to skip)
+modules:
+  - subdomains
+  - livehosts
+  - urls
+  - jsanalyzer
+  - classifier
+  - techdetect
+  - reporter
+
+# Tools paths (auto-detected if in PATH)
+# subfinder: /home/kadi-dz/go/bin/subfinder
+# httpx: /home/kadi-dz/go/bin/httpx
+# gau: /home/kadi-dz/go/bin/gau
+
+# JS Analyzer settings
+js_analyzer:
+  max_file_size: 5242880  # 5MB — skip larger files
+  fetch_chunks: true       # follow chunk references
+  max_chunks: 20           # max chunks to fetch
+
+# Technology-specific probes (auto-triggered)
+tech_probes:
+  wordpress: true      # WP-JSON user enum, pages, plugins
+  graphql: true        # introspection, field suggestion
+  api_common: true     # /swagger, /openapi, /api-docs
