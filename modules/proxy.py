@@ -137,6 +137,11 @@ def get_tool_proxy_args(config: dict, tool: str) -> list[str]:
     if not proxy_type:
         return []
 
+    # بعض الأدوات بطيئة جدًّا عبر Tor — تتخطّاه تلقائيًّا
+    skip_list = config.get("tor", {}).get("skip_tor", [])
+    if proxy_type == "tor" and tool in skip_list:
+        return []
+
     # كلّ أداة لها علم مختلف
     proxy_args = {
         "httpx": ["-http-proxy", proxy_url],

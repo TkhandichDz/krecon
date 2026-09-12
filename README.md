@@ -1,16 +1,10 @@
-# krecon — Bug Bounty Recon Toolkit
+# ꓘD Recon — Bug Bounty Recon Toolkit
 
-```
-    ██╗  ██╗██████╗ ███████╗ ██████╗ ██████╗ ███╗   ██╗
-    ██║ ██╔╝██╔══██╗██╔════╝██╔════╝██╔═══██╗████╗  ██║
-    █████╔╝ ██████╔╝█████╗  ██║     ██║   ██║██╔██╗ ██║
-    ██╔═██╗ ██╔══██╗██╔══╝  ██║     ██║   ██║██║╚██╗██║
-    ██║  ██╗██║  ██║███████╗╚██████╗╚██████╔╝██║ ╚████║
-    ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═══╝
-                    v1.1.0 — @kadi
-```
+<p align="center">
+  <img src="banner.png" alt="KD Recon Banner" width="100%">
+</p>
 
-A modular, ban-safe recon tool built for bug bounty hunters. Passive-first, rate-limited, with built-in Tor proxy rotation, JavaScript analysis, technology fingerprinting, vulnerability classification, and HTML report generation — all in one command.
+A modular, ban-safe recon tool built for bug bounty hunters. Passive-first, rate-limited, with built-in Tor proxy rotation, Origin IP discovery, JavaScript analysis, technology fingerprinting, vulnerability classification, port scanning, directory fuzzing, and HTML report generation — all in one command.
 
 [📖 النسخة العربيّة / Arabic Version](README.ar.md)
 

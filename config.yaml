@@ -21,6 +21,8 @@ tor:
   socks: "socks5://127.0.0.1:9050"
   rotate_every: 20            # new circuit (= new IP) every N requests
   control_port: 9051          # for sending NEWNYM signal
+  # أدوات تتخطّى Tor تلقائيًّا (بطيئة جدًّا عبره) — تستخدم rate-limit فقط
+  skip_tor: ["nuclei", "naabu", "ffuf"]
 
 # Output
 output_dir: "recon"

@@ -63,6 +63,42 @@ _PATTERNS = [
     "ssti", "redirect", "lfi", "interestingparams",
 ]
 
+# ── فلتر الملفّات الثابتة (تُستبعد قبل التصنيف) ──────────
+# هذه ملفّات ثابتة لا تحوي parameters حقيقيّة قابلة للحقن
+# مثال: script.js?id=abc هو cache buster وليس parameter حقيقي
+_STATIC_EXTENSIONS = re.compile(
+    r'\.(js|css|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot|otf|mp4|mp3|webp|avif|map|webm)(\?|$)',
+    re.IGNORECASE,
+)
+
+# امتدادات يجب أن تبقى (صفحات ديناميكيّة حتّى لو فيها امتداد)
+_DYNAMIC_EXTENSIONS = re.compile(
+    r'\.(php|asp|aspx|jsp|do|action|cgi|pl|py|rb)(\?|$)',
+    re.IGNORECASE,
+)
+
+def _filter_static(urls: list[str]) -> list[str]:
+    """
+    استبعاد الملفّات الثابتة من التصنيف
+    مثال: livewire.min.js?id=42cd7fd5 → مستبعد (JS ثابت)
+    مثال: page.php?id=5 → يبقى (صفحة ديناميكيّة)
+    """
+    filtered = []
+    removed = 0
+    for url in urls:
+        # إن كان امتداد ديناميكي → يبقى دائمًا
+        if _DYNAMIC_EXTENSIONS.search(url):
+            filtered.append(url)
+        # إن كان امتداد ثابت → يُستبعد
+        elif _STATIC_EXTENSIONS.search(url.split('?')[0]):
+            removed += 1
+        # بلا امتداد أو امتداد غير معروف → يبقى
+        else:
+            filtered.append(url)
+    if removed > 0:
+        print(f"[*] Filtered {removed} static files (js/css/img) from classification")
+    return filtered
+
 
 # ── تصنيف عبر gf ────────────────────────────────────────────
 
@@ -138,6 +174,13 @@ def run(urls: list[str], output_dir: str, config: dict) -> dict[str, list[str]]:
     """
     if not urls:
         print("[*] No URLs to classify")
+        return {}
+
+    # استبعاد الملفّات الثابتة قبل التصنيف (JS/CSS/images)
+    urls = _filter_static(urls)
+
+    if not urls:
+        print("[*] No dynamic URLs to classify after filtering")
         return {}
 
     print(f"[*] Classifying {len(urls)} URLs by vulnerability pattern")
